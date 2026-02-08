@@ -1,11 +1,10 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Repeat } from 'lucide-angular';
 
 @Component({
     selector: 'app-week-view',
     standalone: true,
-    imports: [CommonModule, LucideAngularModule],
+    imports: [CommonModule],
     template: `
     <div class="flex-1 flex flex-col overflow-hidden">
         <!-- Week View Header -->
@@ -77,7 +76,8 @@ import { LucideAngularModule, Repeat } from 'lucide-angular';
                                 <div class="flex items-center justify-between gap-1">
                                     <p class="text-[13px] font-semibold leading-tight truncate">{{appt.title}}</p>
                                     @if (appt.repeat && appt.repeat !== 'None') {
-                                    <i-lucide [img]="repeatIcon" class="w-3 h-3 text-slate-400 shrink-0"></i-lucide>
+                                    <!-- <i-lucide [img]="repeatIcon" class="w-3 h-3 text-slate-400 shrink-0"></i-lucide> -->
+                                    <img src="sn-calendar-view/assets/Repeat.svg" alt="Repeat" class="w-3 h-3 text-slate-400 shrink-0">
                                     }
                                 </div>
                                 @if (appt.duration > 0.4) {
@@ -113,7 +113,7 @@ export class WeekViewComponent {
 
     @Output() onRightClick = new EventEmitter<any>();
 
-    repeatIcon = Repeat;
+    // repeatIcon = Repeat;
 
     formatDate(d: Date) {
         const year = d.getFullYear();

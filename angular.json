@@ -25,8 +25,8 @@
               },
               {
                 "glob": "**/*",
-                "input": "node_modules/sn-calendar-view/assets",
-                "output": "assets/sn-calendar-view"
+                "input": "node_modules/sn-calendar-view/src/assets",
+                "output": "sn-calendar-view/assets/"
               }
             ],
             "styles": [
@@ -120,7 +120,12 @@
               "zone.js/testing"
             ],
             "assets": [
-              "projects/sn-calendar-view/assets/**/*"
+              "projects/sn-calendar-view/assets/**/*",
+              {
+                "glob": "**/*",
+                "input": "projects/sn-calendar-view/src/assets",
+                "output": "assets/"
+              }
             ]
           }
         }

@@ -1,6 +1,5 @@
 import { Component, computed, effect, ElementRef, EventEmitter, HostListener, Input, Output, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, ChevronDown, ChevronLeft, ChevronRight, Calendar, Clock, Search, Filter, X, Repeat, Bell } from 'lucide-angular';
 import { AgendaViewComponent } from './components/agenda-view.component';
 import { DayViewComponent } from './components/day-view.component';
 import { HeaderComponent } from './components/header.component';
@@ -9,13 +8,11 @@ import { SidebarComponent } from './components/sidebar.component';
 import { WeekViewComponent } from './components/week-view.component';
 import { FormsModule } from '@angular/forms';
 import { Appointment } from './modals/appointment';
-import { DOCUMENT } from '@angular/core';
 
 @Component({
   selector: 'lib-sn-calendar-view',
   imports: [
     CommonModule,
-    LucideAngularModule,
     FormsModule,
     SidebarComponent,
     HeaderComponent,
@@ -74,7 +71,8 @@ import { DOCUMENT } from '@angular/core';
                   <h3 class="text-lg font-semibold text-slate-800">{{ selectedPopupDate()?.date | date:'EEEE, MMM d' }}
                   </h3>
                   <button (click)="closePopup()" class="p-1 hover:bg-slate-100 rounded-full transition-colors">
-                      <i-lucide [img]="closeIcon" class="w-5 h-5 text-slate-400"></i-lucide>
+                      <!-- <i-lucide [img]="closeIcon" class="w-5 h-5 text-slate-400"></i-lucide> -->
+                      <img src="sn-calendar-view/assets/X.svg" alt="">
                   </button>
               </div>
               <div class="space-y-4 max-h-[400px] overflow-y-auto pr-2">
@@ -84,7 +82,8 @@ import { DOCUMENT } from '@angular/core';
                       <div class="w-2.5 h-2.5 rounded-full shrink-0" [ngClass]="event.color"></div>
                       <span class="text-sm font-medium text-slate-700 flex-1">{{ event.title }}</span>
                       @if (event.repeat && event.repeat !== 'None') {
-                      <i-lucide [img]="repeatIcon" class="w-3.5 h-3.5 text-slate-400"></i-lucide>
+                      <!-- <i-lucide [img]="repeatIcon" class="w-3.5 h-3.5 text-slate-400"></i-lucide> -->
+                       <img src="sn-calendar-view/assets/Repeat.svg" alt="Repeat" class="w-3.5 h-3.5 text-slate-400">
                       }
                   </div>
                   }
@@ -103,7 +102,8 @@ import { DOCUMENT } from '@angular/core';
               <div class="flex justify-between items-center mb-8">
                   <h2 class="text-2xl font-semibold text-slate-800">Edit</h2>
                   <button (click)="closeEditPopup()" class="p-2 hover:bg-slate-100 rounded-full transition-colors">
-                      <i-lucide [img]="closeIcon" class="w-6 h-6 text-slate-400"></i-lucide>
+                      <!-- <i-lucide [img]="closeIcon" class="w-6 h-6 text-slate-400"></i-lucide> -->
+                       <img src="sn-calendar-view/assets/X.svg" alt="Close" class="w-6 h-6 text-slate-400">
                   </button>
               </div>
 
@@ -128,8 +128,7 @@ import { DOCUMENT } from '@angular/core';
                               <div class="w-3.5 h-3.5 rounded-sm" [ngClass]="getCategoryColor(editForm().category)"></div>
                               <span class="font-medium text-slate-700">{{ editForm().category }}</span>
                           </div>
-                          <i-lucide [img]="chevronDown" class="w-4 h-4 text-slate-400 transition-transform duration-200"
-                              [class.rotate-180]="activeDropdown() === 'calendar'"></i-lucide>
+                          <svg xmlns="http://www.w3.org/2000/svg" [class.rotate-180]="activeDropdown() === 'calendar'" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down-icon lucide-chevron-down text-slate-400 transition-transform duration-200"><path d="m6 9 6 6 6-6"/></svg>
                       </div>
 
                       @if (activeDropdown() === 'calendar') {
@@ -167,15 +166,14 @@ import { DOCUMENT } from '@angular/core';
                                   [min]="todayStr" class="absolute inset-0 opacity-0 cursor-pointer z-20 w-full h-full">
                               <span class="text-sm font-medium text-slate-700">{{ editForm().startDate | date:'MM/dd/yyyy'
                                   }}</span>
-                              <i-lucide [img]="calendarIcon" class="w-4 h-4 text-slate-500"></i-lucide>
+                              <img src="sn-calendar-view/assets/Calendar.svg" alt="Calendar" class="w-4 h-4 text-slate-500">
                           </div>
                       </div>
                       @if (!editForm().allDay) {
                       <div class="border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
                           <button (click)="adjustTime('startTime', -15)"
                               class="p-1 hover:bg-slate-100 rounded transition-colors group">
-                              <i-lucide [img]="chevronLeft"
-                                  class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500"></i-lucide>
+                                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left-icon lucide-chevron-left text-slate-400 group-hover:text-blue-500"><path d="m15 18-6-6 6-6"/></svg>
                           </button>
                           <div class="relative flex-1 text-center group">
                               <input type="time" [(ngModel)]="editForm().startTime"
@@ -184,11 +182,10 @@ import { DOCUMENT } from '@angular/core';
                                   }}</span>
                           </div>
                           <div class="flex items-center gap-1">
-                              <i-lucide [img]="clockIcon" class="w-4 h-4 text-slate-500"></i-lucide>
+                              <img src="sn-calendar-view/assets/Clock.svg" alt="Clock" class="w-4 h-4 text-slate-500">
                               <button (click)="adjustTime('startTime', 15)"
                                   class="p-1 hover:bg-slate-100 rounded transition-colors group">
-                                  <i-lucide [img]="chevronRight"
-                                      class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500"></i-lucide>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right-icon lucide-chevron-right text-slate-400 group-hover:text-blue-500"><path d="m9 18 6-6-6-6"/></svg>
                               </button>
                           </div>
                       </div>
@@ -205,15 +202,14 @@ import { DOCUMENT } from '@angular/core';
                                   class="absolute inset-0 opacity-0 cursor-pointer z-20 w-full h-full">
                               <span class="text-sm font-medium text-slate-700">{{ editForm().endDate | date:'MM/dd/yyyy'
                                   }}</span>
-                              <i-lucide [img]="calendarIcon" class="w-4 h-4 text-slate-500"></i-lucide>
+                              <img src="sn-calendar-view/assets/Calendar.svg" alt="Calendar" class="w-4 h-4 text-slate-500">
                           </div>
                       </div>
                       @if (!editForm().allDay) {
                       <div class="border border-slate-200 rounded-xl px-4 py-3 flex items-center justify-between">
                           <button (click)="adjustTime('endTime', -15)"
                               class="p-1 hover:bg-slate-100 rounded transition-colors group">
-                              <i-lucide [img]="chevronLeft"
-                                  class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500"></i-lucide>
+                              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left-icon lucide-chevron-left text-slate-400 group-hover:text-blue-500"><path d="m15 18-6-6 6-6"/></svg>
                           </button>
                           <div class="relative flex-1 text-center group">
                               <input type="time" [(ngModel)]="editForm().endTime"
@@ -222,11 +218,11 @@ import { DOCUMENT } from '@angular/core';
                                   }}</span>
                           </div>
                           <div class="flex items-center gap-1">
-                              <i-lucide [img]="clockIcon" class="w-4 h-4 text-slate-500"></i-lucide>
+                              <!-- <i-lucide [img]="clockIcon" class="w-4 h-4 text-slate-500"></i-lucide> -->
+                               <img src="sn-calendar-view/assets/Clock.svg" alt="Clock" class="w-4 h-4 text-slate-500">
                               <button (click)="adjustTime('endTime', 15)"
                                   class="p-1 hover:bg-slate-100 rounded transition-colors group">
-                                  <i-lucide [img]="chevronRight"
-                                      class="w-3.5 h-3.5 text-slate-400 group-hover:text-blue-500"></i-lucide>
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right-icon lucide-chevron-right text-slate-400 group-hover:text-blue-500"><path d="m9 18 6-6-6-6"/></svg>
                               </button>
                           </div>
                       </div>
@@ -240,8 +236,9 @@ import { DOCUMENT } from '@angular/core';
                       <div (click)="toggleDropdown('repeat', $event)"
                           class="dropdown-trigger w-full border border-slate-200 rounded-xl px-4 py-3.5 flex items-center justify-between cursor-pointer hover:border-slate-300 transition-colors">
                           <span class="font-medium text-slate-700">{{ editForm().repeat }}</span>
-                          <i-lucide [img]="chevronDown" class="w-4 h-4 text-slate-400 transition-transform duration-200"
-                              [class.rotate-180]="activeDropdown() === 'repeat'"></i-lucide>
+                          <!-- <i-lucide [img]="chevronDown" class="w-4 h-4 text-slate-400 transition-transform duration-200"
+                              [class.rotate-180]="activeDropdown() === 'repeat'"></i-lucide> -->
+                            <img src="sn-calendar-view/assets/ChevronDown.svg" alt="Chevron Down" class="w-4 h-4 text-slate-400 transition-transform duration-200" [class.rotate-180]="activeDropdown() === 'repeat'">
                       </div>
 
                       @if (activeDropdown() === 'repeat') {
@@ -279,19 +276,22 @@ import { DOCUMENT } from '@angular/core';
           <div
               class="pointer-events-auto bg-white border-l-4 border-blue-600 rounded-xl shadow-2xl p-4 w-80 flex gap-4 animate-in slide-in-from-right duration-300">
               <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
-                  <i-lucide [img]="bellIcon" class="w-5 h-5 text-blue-600 animate-bounce"></i-lucide>
+                  <!-- <i-lucide [img]="bellIcon" class="w-5 h-5 text-blue-600 animate-bounce"></i-lucide> -->
+                    <img src="sn-calendar-view/assets/Bell.svg" alt="Bell" class="w-5 h-5 text-blue-600 animate-bounce">
               </div>
               <div class="flex-1">
                   <div class="flex justify-between items-start mb-1">
                       <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Reminder</h4>
                       <button (click)="dismissNotification(note.id)"
                           class="text-slate-300 hover:text-slate-500 transition-colors">
-                          <i-lucide [img]="closeIcon" class="w-4 h-4"></i-lucide>
+                          <!-- <i-lucide [img]="closeIcon" class="w-4 h-4"></i-lucide> -->
+                          <img src="sn-calendar-view/assets/X.svg" alt="Close" class="w-4 h-4">
                       </button>
                   </div>
                   <p class="text-[15px] font-bold text-slate-800 leading-tight">{{ note.title }}</p>
                   <div class="flex items-center gap-1.5 mt-2">
-                      <i-lucide [img]="clockIcon" class="w-3.5 h-3.5 text-blue-500"></i-lucide>
+                      <!-- <i-lucide [img]="clockIcon" class="w-3.5 h-3.5 text-blue-500"></i-lucide> -->
+                        <img src="sn-calendar-view/assets/Clock.svg" alt="Clock" class="w-3.5 h-3.5 text-blue-500">
                       <span class="text-[11px] font-bold text-blue-600">Starts at {{ formatTime12h(note.startTime)
                           }}</span>
                   </div>
@@ -336,16 +336,16 @@ export class SnCalendarView {
   });
 
   // Icons
-  chevronDown = ChevronDown;
-  chevronLeft = ChevronLeft;
-  chevronRight = ChevronRight;
-  calendarIcon = Calendar;
-  clockIcon = Clock;
-  searchIcon = Search;
-  filterIcon = Filter;
-  closeIcon = X;
-  repeatIcon = Repeat;
-  bellIcon = Bell;
+  // chevronDown = ChevronDown;
+  // chevronLeft = ChevronLeft;
+  // chevronRight = ChevronRight;
+  // calendarIcon = Calendar;
+  // clockIcon = Clock;
+  // searchIcon = Search;
+  // filterIcon = Filter;
+  // closeIcon = X;
+  // repeatIcon = Repeat;
+  // bellIcon = Bell;
 
   activeNotifications = signal<any[]>([]);
   notifiedEventIds = new Set<number>();

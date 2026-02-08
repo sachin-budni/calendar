@@ -1,11 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Clock, Repeat } from 'lucide-angular';
+// import { LucideAngularModule, Clock, Repeat } from 'lucide-angular';
 
 @Component({
     selector: 'app-day-view',
     standalone: true,
-    imports: [CommonModule, LucideAngularModule],
+    imports: [CommonModule],
     template: `
     <div class="flex-1 flex flex-col overflow-hidden">
         <!-- DAY VIEW HEADER -->
@@ -66,14 +66,16 @@ import { LucideAngularModule, Clock, Repeat } from 'lucide-angular';
                                     <p class="font-bold leading-tight" [class.text-lg]="appt.duration > 0.25"
                                         [class.text-sm]="appt.duration <= 0.25">{{appt.title}}</p>
                                     @if (appt.repeat && appt.repeat !== 'None') {
-                                    <i-lucide [img]="repeatIcon" [class.w-5]="appt.duration > 0.25"
+                                    <!-- <i-lucide [img]="repeatIcon" [class.w-5]="appt.duration > 0.25"
                                         [class.h-5]="appt.duration > 0.25" [class.w-3]="appt.duration <= 0.25"
-                                        [class.h-3]="appt.duration <= 0.25" class="opacity-40"></i-lucide>
+                                        [class.h-3]="appt.duration <= 0.25" class="opacity-40"></i-lucide> -->
+                                    <img src="sn-calendar-view/assets/Repeat.svg" alt="Repeat" [class.w-5]="appt.duration > 0.25" [class.h-5]="appt.duration > 0.25" [class.w-3]="appt.duration <= 0.25" [class.h-3]="appt.duration <= 0.25" class="opacity-40">
                                     }
                                 </div>
                                 @if(appt.duration > 0.5) {
                                 <div class="flex items-center gap-2">
-                                    <i-lucide [img]="clockIcon" class="w-4 h-4 opacity-40"></i-lucide>
+                                    <!-- <i-lucide [img]="clockIcon" class="w-4 h-4 opacity-40"></i-lucide> -->
+                                    <img src="sn-calendar-view/assets/Clock.svg" alt="Clock" class="w-4 h-4 opacity-40">
                                     <span class="text-sm opacity-60 font-medium">{{appt.duration}} hours</span>
                                 </div>
                                 <p class="text-sm opacity-60 font-medium truncate">{{appt.category}}</p>
@@ -105,8 +107,8 @@ export class DayViewComponent {
 
     @Output() onRightClick = new EventEmitter<any>();
 
-    clockIcon = Clock;
-    repeatIcon = Repeat;
+    // clockIcon = Clock;
+    // repeatIcon = Repeat;
 
     getFilteredAppointments() {
         const dStr = this.formatDate(this.viewDate);

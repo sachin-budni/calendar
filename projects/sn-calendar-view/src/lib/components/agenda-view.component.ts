@@ -1,11 +1,11 @@
 import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Repeat, Filter } from 'lucide-angular';
+// import { LucideAngularModule, Repeat, Filter } from 'lucide-angular';
 
 @Component({
     selector: 'app-agenda-view',
     standalone: true,
-    imports: [CommonModule, LucideAngularModule],
+    imports: [CommonModule],
     template: `
     <div class="flex-1 overflow-y-auto bg-white py-4 px-20">
         @for (item of agendaDays; track item.date.getTime()) {
@@ -63,7 +63,8 @@ import { LucideAngularModule, Repeat, Filter } from 'lucide-angular';
                                 class="text-[17px] font-medium text-slate-700 group-hover/item:text-blue-600 transition-colors flex items-center gap-2">
                                 {{ e.title }}
                                 @if (e.repeat && e.repeat !== 'None') {
-                                <i-lucide [img]="repeatIcon" class="w-3.5 h-3.5 text-slate-400"></i-lucide>
+                                <!-- <i-lucide [img]="repeatIcon" class="w-3.5 h-3.5 text-slate-400"></i-lucide> -->
+                                <img src="sn-calendar-view/assets/Repeat.svg" alt="Repeat" class="w-3.5 h-3.5 text-slate-400">
                                 }
                             </span>
                         </div>
@@ -73,8 +74,9 @@ import { LucideAngularModule, Repeat, Filter } from 'lucide-angular';
             </div>
 
             <div class="w-10 shrink-0 flex justify-end items-start pt-2">
-                <i-lucide [img]="filterIcon"
-                    class="w-5 h-5 text-slate-200 group-hover:text-slate-400 transition-colors cursor-pointer"></i-lucide>
+                <!-- <i-lucide [img]="filterIcon"
+                    class="w-5 h-5 text-slate-200 group-hover:text-slate-400 transition-colors cursor-pointer"></i-lucide> -->
+                <img src="sn-calendar-view/assets/Filter.svg" alt="Filter" class="w-5 h-5 text-slate-200 group-hover:text-slate-400 transition-colors cursor-pointer">
             </div>
         </div>
         }
@@ -92,6 +94,6 @@ import { LucideAngularModule, Repeat, Filter } from 'lucide-angular';
 export class AgendaViewComponent {
     @Input() agendaDays: any[] = [];
 
-    repeatIcon = Repeat;
-    filterIcon = Filter;
+    // repeatIcon = Repeat;
+    // filterIcon = Filter;
 }

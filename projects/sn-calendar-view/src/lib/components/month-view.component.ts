@@ -1,11 +1,11 @@
 import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { LucideAngularModule, Repeat } from 'lucide-angular';
+// import { LucideAngularModule, Repeat } from 'lucide-angular';
 
 @Component({
     selector: 'app-month-view',
     standalone: true,
-    imports: [CommonModule, LucideAngularModule],
+    imports: [CommonModule],
     template: `
     <div class="flex-1 flex flex-col min-h-0 bg-white overflow-hidden">
         <div class="grid border-b border-slate-200 shrink-0"
@@ -47,7 +47,8 @@ import { LucideAngularModule, Repeat } from 'lucide-angular';
                         [ngClass]="[appt.color, appt.borderColor, appt.textColor]">
                         <span class="truncate">{{ appt.title }}</span>
                         @if (appt.repeat && appt.repeat !== 'None') {
-                        <i-lucide [img]="repeatIcon" class="w-2.5 h-2.5 opacity-60 shrink-0 ml-1"></i-lucide>
+                        <!-- <i-lucide [img]="repeatIcon" class="w-2.5 h-2.5 opacity-60 shrink-0 ml-1"></i-lucide> -->
+                        <img src="sn-calendar-view/assets/Repeat.svg" alt="Repeat" class="w-2.5 h-2.5 opacity-60 shrink-0 ml-1">
                         }
                     </div>
                 </div>
@@ -78,7 +79,7 @@ export class MonthViewComponent {
     @Output() onRightClick = new EventEmitter<any>();
     @Output() onMoreClick = new EventEmitter<any>();
 
-    repeatIcon = Repeat;
+    // repeatIcon = Repeat;
 
     formatDate(d: Date) {
         const year = d.getFullYear();
